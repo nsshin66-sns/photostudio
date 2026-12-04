@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ico-studio-pwa-v96';
+const CACHE_NAME = 'ico-studio-pwa-v97';
 const ASSETS = ['./', './index.html', './manifest.json', './favicon.ico', './pdf.min.mjs', './pdf.worker.min.mjs', './app-192-v92.png', './app-512-v92.png', './app-maskable-512-v92.png'];
 self.addEventListener('install', (event) => { event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS.map((u) => new Request(u, { cache: 'reload' }))))); self.skipWaiting(); });
 self.addEventListener('activate', (event) => { event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))); self.clients.claim(); });
